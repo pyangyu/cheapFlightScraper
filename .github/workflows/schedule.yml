@@ -2,11 +2,16 @@ name: Scheduled Flight Script
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 8 * * *"
+    inputs:
+      confirm_run:
+        description: "Confirm to run the flight update and push changes"
+        required: true
+        type: boolean
+        default: false
 
 jobs:
   run-script:
+    if: ${{ inputs.confirm_run }}
     runs-on: ubuntu-latest
 
     steps:
